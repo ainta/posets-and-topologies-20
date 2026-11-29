@@ -1,14 +1,14 @@
 # Labeled partial orders and topologies on 20 points
 
-This repository accompanies Sunghyeon Jo’s candidate computation on a labeled set of 20 points. The two numbers count different objects. The Stirling transform converts the partial-order count into the topology count.
+This repository accompanies Sunghyeon Jo’s enumeration of labeled partial orders and topologies on 20 points. The Stirling transform converts the partial-order count into the topology count.
 
-| Quantity | Candidate value |
+| Quantity | Count |
 | --- | ---: |
 | Labeled partial orders, also labeled T₀ topologies, P(20) | 2318349898859360533546006682188851320190219 |
 | Labeled topologies, T(20) | 2444993644239788020763559347254270305422234 |
 | Intermediate labeled colored posets, F(17) | 364532489117529585783630544217269619707 |
 
-The [paper](paper/main.pdf) gives the counting argument. The [LaTeX source](paper/main.tex), [result](data/T20-result.json), and [verification archive](data/T20-verification.zip) are included. All commands below start in the repository root. Verification and replay run locally without cloud credentials.
+The [paper](paper/main.pdf) gives the counting argument. The [complete profile comparison](data/profile-1-5-2-4-5.txt) reproduces the seven- and eight-point parent sums in Section 3.2. The [LaTeX source](paper/main.tex), [result](data/T20-result.json), and [verification archive](data/T20-verification.zip) are included. All commands below start in the repository root. Verification and replay run locally without cloud credentials.
 
 ## 1. Verify the recorded result
 

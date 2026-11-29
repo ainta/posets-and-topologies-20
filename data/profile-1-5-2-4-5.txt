@@ -1,0 +1,27 @@
+Two deletion choices for the complete 17-point level profile (1,5,2,4,5)
+29 November 2026
+
+This check counts the contribution of one ordered level profile to F(17).
+The earlier rule removes adjacent levels of widths 4 and 5. The production
+rule removes the two separated levels of width 5. The surviving parents
+have different sizes, so the two calculations sum over different families.
+
+Source release
+https://github.com/ainta/posets-and-topologies-20/tree/v1.0.0
+Commit c743ad17a31a3d82a54406bcd54bc4c54231b3d8
+
+After building the counter, run from the repository root:
+
+counter/nauty2_9_3/genposetg 8 t q | counter/chain_run/exact_profile previous 3 4 1 5 2 4 5
+counter/nauty2_9_3/genposetg 7 t q | counter/chain_run/exact_profile split 1 4 1 5 2 4 5
+
+The first output field counts parent representatives of the required
+remaining profile. The second gives the complete labeled, colored total.
+
+Earlier rule       28 435619694368824608289536623974240
+Production rule     9 435619694368824608289536623974240
+
+The runs used all 16,999 eight-point and all 2,045 seven-point parent
+representatives, respectively, before filtering by the remaining profile.
+Both use the released counter and bundled generator. Agreement checks the
+two deletion choices and their labeling weights for this one profile.
