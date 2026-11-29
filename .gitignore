@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+/parents/
+/ayala-inputs/
+/replay.sqlite*
+/counter/nauty2_9_3/
+/counter/chain_run/remaining_rank
+/counter/chain_run/exact_profile
+/counter/speedups/canonical_layer
+/paper/*.aux
+/paper/*.log
+/paper/*.out

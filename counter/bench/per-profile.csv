@@ -1,0 +1,341 @@
+shape,previous_reference_hours,updated_reference_hours,timing_method,sampled_parents
+1-1-5-5-5,0.11321,0.007250646733666666,sampled parents and colorings,1
+1-2-4-5-5,0.15418,0.025630382899036668,sampled parents and colorings,8
+1-2-5-4-5,7.70566,0.012895635305797917,sampled parents and colorings,8
+1-2-5-5-4,1.00631,0.013104454984402082,sampled parents and colorings,8
+1-3-3-5-5,0.09015,0.04862312392049905,sampled parents and colorings,24
+1-3-4-4-5,0.16985,0.051110859281305855,sampled parents and colorings,24
+1-3-4-5-4,4.95657,0.033969191320022775,sampled parents and colorings,24
+1-3-5-3-5,1.26506,0.023103180964157,sampled parents and colorings,24
+1-3-5-4-4,14.87693,0.30287597343260764,sampled parents and colorings,24
+1-3-5-5-3,2.87501,0.03428142373012247,sampled parents and colorings,24
+1-4-2-5-5,0.02413,0.003899030375248379,sampled parents and colorings,12
+1-4-3-4-5,0.11537,0.021985914636911574,sampled parents and colorings,24
+1-4-3-5-4,2.86305,0.022522442849644126,sampled parents and colorings,24
+1-4-4-3-5,10.469715261370956,0.034006654787161174,sampled parents and colorings,24
+1-4-4-4-4,20.391041614457176,0.5421154373109777,sampled parents and colorings,24
+1-4-4-5-3,6.19854,0.02274470057297552,sampled parents and colorings,24
+1-4-5-2-5,0.2318,0.00526555603410735,sampled parents and colorings,12
+1-4-5-3-4,1.76813,0.26321880184946517,sampled parents and colorings,24
+1-4-5-4-3,6.81104,0.2743006411311697,sampled parents and colorings,24
+1-4-5-5-2,3.16426,0.06110012763534241,sampled parents and colorings,24
+1-5-1-5-5,0.00137,0.00015518144095052084,sampled parents and colorings,4
+1-5-2-4-5,0.02062,0.0071201363309125005,sampled parents and colorings,6
+1-5-2-5-4,0.73387,0.03314250662922084,sampled parents and colorings,8
+1-5-3-3-5,1.98732,0.016251256697249167,sampled parents and colorings,24
+1-5-3-4-4,4.78925,0.2653163332728221,sampled parents and colorings,24
+1-5-3-5-3,5.61949,0.019601650676120137,sampled parents and colorings,24
+1-5-4-2-5,1.66617,0.011992319519767824,sampled parents and colorings,12
+1-5-4-3-4,8.29057,0.16982230986731867,sampled parents and colorings,24
+1-5-4-4-3,23.16253,0.21572645278832547,sampled parents and colorings,24
+1-5-4-5-2,35.4248,0.03175770357387277,sampled parents and colorings,24
+1-5-5-1-5,0.04723,0.0005637907986336804,sampled parents and colorings,4
+1-5-5-2-4,0.24612,0.0028014154507624857,sampled parents and colorings,19
+1-5-5-3-3,1.21831,0.2993474033807193,sampled parents and colorings,24
+1-5-5-4-2,3.13294,0.2596084948686522,sampled parents and colorings,24
+1-5-5-5-1,4.73574,0.08925960827302083,sampled parents and colorings,4
+2-1-4-5-5,0.05445,0.01095698238847139,sampled parents and colorings,5
+2-1-5-4-5,6.19878,0.022617247035376774,sampled parents and colorings,5
+2-1-5-5-4,0.19089,0.008804880583396332,sampled parents and colorings,5
+2-2-3-5-5,0.17389,0.0489802966303461,sampled parents and colorings,24
+2-2-4-4-5,0.29285,0.027157371187649073,sampled parents and colorings,24
+2-2-4-5-4,6.01254,0.05619115555439412,sampled parents and colorings,24
+2-2-5-3-5,11.23555,0.0822616032363125,sampled parents and colorings,24
+2-2-5-4-4,56.30375,0.3062833491487449,sampled parents and colorings,24
+2-2-5-5-3,3.1064,0.05307119641464375,sampled parents and colorings,24
+2-3-2-5-5,0.10002,0.012734988016510398,sampled parents and colorings,24
+2-3-3-4-5,0.4097,0.07202142943042474,sampled parents and colorings,24
+2-3-3-5-4,9.95253,0.10567414694512442,sampled parents and colorings,24
+2-3-4-3-5,0.71874,0.19561158021712455,sampled parents and colorings,24
+2-3-4-4-4,149.07285354302988,2.8860959570245583,sampled parents and colorings,24
+2-3-4-5-3,20.59054,0.2340124122478468,sampled parents and colorings,24
+2-3-5-2-5,2.62095,0.032497300047346654,sampled parents and colorings,24
+2-3-5-3-4,20.54562,0.82172643376026,sampled parents and colorings,24
+2-3-5-4-3,114.55567,1.5508385768351005,sampled parents and colorings,24
+2-3-5-5-2,9.67234,0.2980468346674711,sampled parents and colorings,24
+2-4-1-5-5,0.007,0.0009417547451953124,sampled parents and colorings,24
+2-4-2-4-5,0.12389,0.018690221649697813,sampled parents and colorings,24
+2-4-2-5-4,2.32938,0.032162196038665,sampled parents and colorings,24
+2-4-3-3-5,0.57681,0.2637309661628886,sampled parents and colorings,24
+2-4-3-4-4,1.3858890028938073,6.001204482059732,sampled parents and colorings,24
+2-4-3-5-3,30.84179,0.21982238071989058,sampled parents and colorings,24
+2-4-4-2-5,22.518780790630736,0.25733512823899374,sampled parents and colorings,24
+2-4-4-3-4,136.30613248801657,13.786932165938804,sampled parents and colorings,24
+2-4-4-4-3,454.49128766379516,17.77413398932119,stratified colorings,80
+2-4-4-5-2,22.65044,0.8671891037171428,sampled parents and colorings,24
+2-4-5-1-5,0.23929,0.0017016403201167186,sampled parents and colorings,24
+2-4-5-2-4,5.89956,0.13860169442971845,sampled parents and colorings,24
+2-4-5-3-3,36.65431,0.742627823332201,sampled parents and colorings,24
+2-4-5-4-2,73.52214,7.241183949704146,sampled parents and colorings,24
+2-4-5-5-1,9.4294,2.9668623238227867,sampled parents and colorings,24
+2-5-1-4-5,0.01223,0.009798255240588109,sampled parents and colorings,24
+2-5-1-5-4,0.20105,0.012507302502605556,sampled parents and colorings,5
+2-5-2-3-5,0.24144,0.03152758257330484,sampled parents and colorings,24
+2-5-2-4-4,0.544786081859265,0.09300577214569723,sampled parents and colorings,24
+2-5-2-5-3,19.23904,0.1642604407687594,sampled parents and colorings,24
+2-5-3-2-5,3.75317,0.024639481871226616,sampled parents and colorings,24
+2-5-3-3-4,17.17901,0.5586667079119259,sampled parents and colorings,24
+2-5-3-4-3,37.65345,0.9607072065036819,sampled parents and colorings,24
+2-5-3-5-2,43.65784,1.1273437384297174,sampled parents and colorings,24
+2-5-4-1-5,0.89326,0.01704026112241406,sampled parents and colorings,24
+2-5-4-2-4,15.40109,0.6041136277411125,sampled parents and colorings,24
+2-5-4-3-3,73.96541,1.5784596599067373,sampled parents and colorings,24
+2-5-4-4-2,110.73309,9.440992538017344,sampled parents and colorings,24
+2-5-4-5-1,114.09135,6.435077272461009,sampled parents and colorings,24
+2-5-5-1-4,0.49882,0.010916508230683072,sampled parents and colorings,24
+2-5-5-2-3,7.05597,0.07277099353370646,sampled parents and colorings,24
+2-5-5-3-2,41.5353,1.804942987975606,sampled parents and colorings,24
+2-5-5-4-1,72.57933,1.5240044283981729,sampled parents and colorings,24
+2-5-5-5,69.84095,0.5791460161271249,sampled parents and colorings,8
+3-1-3-5-5,0.04359,0.015699844387818206,sampled parents and colorings,24
+3-1-4-4-5,0.10594,0.036589596444092015,sampled parents and colorings,19
+3-1-4-5-4,0.62294,0.011424791929440965,sampled parents and colorings,19
+3-1-5-3-5,2.94879,0.013349643065491025,sampled parents and colorings,24
+3-1-5-4-4,15.29141,0.06638077795347362,sampled parents and colorings,19
+3-1-5-5-3,0.25483,0.00770040665618633,sampled parents and colorings,24
+3-2-2-5-5,0.09336,0.036042234112940275,sampled parents and colorings,24
+3-2-3-4-5,0.36459,0.3528928092150509,sampled parents and colorings,24
+3-2-3-5-4,8.46085,0.09430626612081784,sampled parents and colorings,24
+3-2-4-3-5,0.29698,0.06811416514866034,sampled parents and colorings,24
+3-2-4-4-4,70.64877922663618,6.487096077271434,sampled parents and colorings,24
+3-2-4-5-3,11.78394,0.07303535594166574,sampled parents and colorings,24
+3-2-5-2-5,3.74702,0.10379832544074427,sampled parents and colorings,24
+3-2-5-3-4,38.1997,0.45802142146002434,sampled parents and colorings,24
+3-2-5-4-3,116.44219,0.6870752663586757,sampled parents and colorings,24
+3-2-5-5-2,4.87344,0.10437649846748742,sampled parents and colorings,24
+3-3-1-5-5,0.00986,0.00986,previous estimate,0
+3-3-2-4-5,0.32581,0.04264062857396723,sampled parents and colorings,24
+3-3-2-5-4,7.25541,0.29841316140611107,sampled parents and colorings,24
+3-3-3-3-5,1.36785,0.3785407176079464,sampled parents and colorings,24
+3-3-3-4-4,3.2085987368429167,16.38223650004029,sampled parents and colorings,24
+3-3-3-5-3,44.63908,0.5195237370041667,sampled parents and colorings,24
+3-3-4-2-5,327.01803,0.6793965059031397,sampled parents and colorings,24
+3-3-4-3-4,115.70457328785847,20.39600728056253,sampled parents and colorings,24
+3-3-4-4-3,277.6146018162242,18.763027855793737,stratified colorings,80
+3-3-4-5-2,24.00256,1.0790806743378283,sampled parents and colorings,24
+3-3-5-1-5,0.44196,0.03735407751524939,sampled parents and colorings,24
+3-3-5-2-4,13.36649,0.4239046706611766,sampled parents and colorings,24
+3-3-5-3-3,136.72022,1.6710489221165319,sampled parents and colorings,24
+3-3-5-4-2,258.51376,5.602490372279393,complete parents,16
+3-3-5-5-1,9.78432,2.622366599641479,sampled parents and colorings,24
+3-4-1-4-5,0.03926,0.009061790827862083,sampled parents and colorings,24
+3-4-1-5-4,0.52389,0.005446484480757379,sampled parents and colorings,24
+3-4-2-3-5,0.58228,0.18022682893459502,sampled parents and colorings,24
+3-4-2-4-4,1.1658038146471104,1.1658038146471104,previous estimate,0
+3-4-2-5-3,57.86834,0.3672412967340337,sampled parents and colorings,24
+3-4-3-2-5,205.33112,0.643976572532901,sampled parents and colorings,24
+3-4-3-3-4,82.42769410356966,17.470606063880037,sampled parents and colorings,24
+3-4-3-4-3,1940.93551718926,115.1894942846406,stratified colorings,40
+3-4-3-5-2,53.47605,1.1432530211195548,sampled parents and colorings,24
+3-4-4-1-5,33.7754,0.22767816420324893,sampled parents and colorings,24
+3-4-4-2-4,133.7320805065869,11.542087158004307,sampled parents and colorings,24
+3-4-4-3-3,1000.5037345238684,55.76783262796598,stratified colorings,40
+3-4-4-4-2,2376.179073828479,61.907089381085505,complete parents,80
+3-4-4-5-1,18.26886,6.191584976610475,sampled parents and colorings,24
+3-4-5-1-4,1.59682,0.05483572035270017,sampled parents and colorings,24
+3-4-5-2-3,35.68942,0.6344673350372184,sampled parents and colorings,24
+3-4-5-3-2,166.335,5.003230671681623,sampled parents and colorings,24
+3-4-5-4-1,397.55973,6.769546350554437,stratified colorings,16
+3-4-5-5,5.34585,4.244513331374337,sampled parents and colorings,24
+3-5-1-3-5,0.52329,0.0037060512343489583,sampled parents and colorings,12
+3-5-1-4-4,0.99152,0.028672647963662194,sampled parents and colorings,19
+3-5-1-5-3,0.98986,0.017172819810607615,sampled parents and colorings,24
+3-5-2-2-5,1.52205,0.03550637034779461,sampled parents and colorings,24
+3-5-2-3-4,7.74509,0.690074443681036,sampled parents and colorings,24
+3-5-2-4-3,15.05673,0.19931789475117426,sampled parents and colorings,24
+3-5-2-5-2,18.17185,0.4830679145572072,sampled parents and colorings,24
+3-5-3-1-5,0.44182,0.1697073396297993,sampled parents and colorings,24
+3-5-3-2-4,7.57902,1.050797977848082,sampled parents and colorings,24
+3-5-3-3-3,72.88528,1.1574448100663646,sampled parents and colorings,24
+3-5-3-4-2,123.45689,4.38467556344691,sampled parents and colorings,24
+3-5-3-5-1,158.42517,65.15813272812217,sampled parents and colorings,24
+3-5-4-1-4,3.02333,0.4987920141417809,sampled parents and colorings,24
+3-5-4-2-3,44.42786,3.525317237300898,sampled parents and colorings,24
+3-5-4-3-2,190.59596,10.571886773185346,sampled parents and colorings,24
+3-5-4-4-1,293.76003,32.52625391980862,stratified colorings,16
+3-5-4-5,151.41263,1.7111144074578506,sampled parents and colorings,24
+3-5-5-1-3,3.31781,0.21142606445058437,sampled parents and colorings,24
+3-5-5-2-2,54.50765,1.205677716570762,sampled parents and colorings,24
+3-5-5-3-1,204.1542,9.36038808292075,stratified colorings,16
+3-5-5-4,195.03438,1.9648298384729765,sampled parents and colorings,24
+4-1-2-5-5,0.01602,0.0037847493221875006,sampled parents and colorings,16
+4-1-3-4-5,0.05491,0.023519460229825317,sampled parents and colorings,24
+4-1-3-5-4,1.36491,1.36491,previous estimate,0
+4-1-4-3-5,0.04726,0.018752500741912786,sampled parents and colorings,24
+4-1-4-4-4,5.139838753819168,0.7894501467641523,sampled parents and colorings,24
+4-1-4-5-3,0.55689,0.030875926030540856,sampled parents and colorings,24
+4-1-5-2-5,0.40946,0.0017806289996089581,sampled parents and colorings,16
+4-1-5-3-4,5.54151,0.04314915369324094,sampled parents and colorings,24
+4-1-5-4-3,15.39617,0.20000927198025506,sampled parents and colorings,24
+4-1-5-5-2,0.19159,0.004389774098141858,sampled parents and colorings,24
+4-2-1-5-5,0.00704,0.003132624863791759,sampled parents and colorings,24
+4-2-2-4-5,0.09833,0.017674120249254917,sampled parents and colorings,24
+4-2-2-5-4,1.92092,0.027704822531456164,sampled parents and colorings,24
+4-2-3-3-5,0.37049,0.1787659250895327,sampled parents and colorings,24
+4-2-3-4-4,1.084445119212995,1.3339835637002764,sampled parents and colorings,24
+4-2-3-5-3,10.29457,0.15500981473606765,sampled parents and colorings,24
+4-2-4-2-5,0.69378,0.09463263733282065,sampled parents and colorings,24
+4-2-4-3-4,40.00504111193608,7.260992217179908,sampled parents and colorings,24
+4-2-4-4-3,70.04120362016107,70.04120362016107,previous estimate,0
+4-2-4-5-2,7.31123,0.2036410325405733,sampled parents and colorings,24
+4-2-5-1-5,0.20474,0.04005862057048509,sampled parents and colorings,24
+4-2-5-2-4,11.95571,0.09404510035019846,sampled parents and colorings,24
+4-2-5-3-3,74.30228,0.46232857117761417,sampled parents and colorings,24
+4-2-5-4-2,121.12439,2.328395293939563,sampled parents and colorings,24
+4-2-5-5-1,3.11399,2.67148114645035,sampled parents and colorings,24
+4-3-1-4-5,0.0202,0.00920860176655382,sampled parents and colorings,24
+4-3-1-5-4,0.22092,0.008962720088762291,sampled parents and colorings,24
+4-3-2-3-5,1.01091,0.19356039704212671,sampled parents and colorings,24
+4-3-2-4-4,3.911349690371174,2.027323146213255,sampled parents and colorings,24
+4-3-2-5-3,98.29255,0.1930546877090104,stratified colorings,16
+4-3-3-2-5,38.90281,1.368538009222305,sampled parents and colorings,24
+4-3-3-3-4,298.614,7.10259289902908,stratified colorings,16
+4-3-3-4-3,561.06821,120.0901718198536,stratified colorings,80
+4-3-3-5-2,36.0807,1.4277579569137613,sampled parents and colorings,24
+4-3-4-1-5,3.65098,0.026152779710716178,sampled parents and colorings,24
+4-3-4-2-4,118.47302,2.888501134204524,sampled parents and colorings,24
+4-3-4-3-3,736.94161,82.10121054186988,stratified colorings,40
+4-3-4-4-2,200.88701769982148,200.88701769982148,previous estimate,0
+4-3-4-5-1,14.13158,4.26095437017117,sampled parents and colorings,24
+4-3-5-1-4,1.37596,0.009820047129809028,sampled parents and colorings,24
+4-3-5-2-3,39.28107,0.35533242691678174,sampled parents and colorings,24
+4-3-5-3-2,264.22908,6.392149340505107,sampled parents and colorings,24
+4-3-5-4-1,249.34216,4.544890567418646,stratified colorings,40
+4-3-5-5,3.31659,1.509839982992101,sampled parents and colorings,24
+4-4-1-3-5,2.5008466257503263,0.04536976465465594,sampled parents and colorings,24
+4-4-1-4-4,5.325660374743958,0.4070897061512351,sampled parents and colorings,24
+4-4-1-5-3,5.911481400502856,0.18033776983032443,sampled parents and colorings,24
+4-4-2-2-5,8.801414604827201,0.3332306919734375,sampled parents and colorings,24
+4-4-2-3-4,30.897300972759293,7.735722767610271,sampled parents and colorings,24
+4-4-2-4-3,41.59565215633405,23.784909112463065,sampled parents and colorings,24
+4-4-2-5-2,100.49890119202188,5.995205676223432,sampled parents and colorings,24
+4-4-3-1-5,3.57133278532224,0.09929048133619792,sampled parents and colorings,24
+4-4-3-2-4,22.20899902561789,10.080807009410467,sampled parents and colorings,24
+4-4-3-3-3,337.8340539276188,79.88930838568233,stratified colorings,40
+4-4-3-4-2,314.4964771261398,314.4964771261398,previous estimate,0
+4-4-3-5-1,956.095997279492,13.36226449022625,stratified colorings,16
+4-4-4-1-4,6.430505978092598,0.43415057702532744,sampled parents and colorings,24
+4-4-4-2-3,92.7150547833091,15.955589514954216,stratified colorings,40
+4-4-4-3-2,783.5063682707894,286.56812401199267,complete parents,80
+4-4-4-4-1,1418.685897317104,360.4100552234493,stratified colorings,80
+4-4-4-5,6.082,0.7501132799989978,sampled parents and colorings,24
+4-4-5-1-3,5.41171,0.0392231792898051,sampled parents and colorings,24
+4-4-5-2-2,86.99958,6.4948071812827814,sampled parents and colorings,24
+4-4-5-3-1,285.04078,11.304339216297457,stratified colorings,40
+4-4-5-4,373.33138,0.9387386901838201,sampled parents and colorings,24
+4-5-1-2-5,0.19479,0.004291197569453333,sampled parents and colorings,16
+4-5-1-3-4,0.76432,0.02384295600989534,sampled parents and colorings,24
+4-5-1-4-3,1.61949,0.014397072551455324,sampled parents and colorings,24
+4-5-1-5-2,1.24137,0.007990576645869394,sampled parents and colorings,24
+4-5-2-1-5,0.16028,0.01384027262892037,sampled parents and colorings,24
+4-5-2-2-4,2.55999,0.04894309989368944,sampled parents and colorings,24
+4-5-2-3-3,9.94548,0.2546170237584664,sampled parents and colorings,24
+4-5-2-4-2,14.85529,0.9489759023502917,sampled parents and colorings,24
+4-5-2-5-1,12.89117,0.6049969484101537,sampled parents and colorings,24
+4-5-3-1-4,1.12229,0.06650221916738279,sampled parents and colorings,24
+4-5-3-2-3,18.58177,0.785181315208964,sampled parents and colorings,24
+4-5-3-3-2,68.43963,9.245984191371297,sampled parents and colorings,24
+4-5-3-4-1,83.30531,16.274929562635243,sampled parents and colorings,24
+4-5-3-5,58.02594,2.13397224636892,sampled parents and colorings,24
+4-5-4-1-3,5.98921,0.21010308583578166,sampled parents and colorings,24
+4-5-4-2-2,71.85653,9.6806481463725,complete parents,16
+4-5-4-3-1,204.82461,46.68648270454402,stratified colorings,40
+4-5-4-4,222.62588,21.436038685270415,sampled parents and colorings,24
+4-5-5-1-2,15.68268,0.6203699700732072,sampled parents and colorings,24
+4-5-5-2-1,121.69159,2.7181900204687164,sampled parents and colorings,24
+4-5-5-3,247.54506,2.3574903397486184,sampled parents and colorings,24
+5-1-1-5-5,0.00147,0.0008889311460055556,sampled parents and colorings,1
+5-1-2-4-5,0.01533,0.0032654523443446178,sampled parents and colorings,24
+5-1-2-5-4,0.57035,0.03375554256549167,sampled parents and colorings,8
+5-1-3-3-5,0.02918,0.008360967491322709,sampled parents and colorings,24
+5-1-3-4-4,0.1596436541358662,0.08315768716367275,sampled parents and colorings,24
+5-1-3-5-3,0.44899,0.03963784299832939,sampled parents and colorings,24
+5-1-4-2-5,0.04102,0.004702253407349538,sampled parents and colorings,12
+5-1-4-3-4,138.31774,0.05073836669145758,sampled parents and colorings,24
+5-1-4-4-3,2.9893171929979636,0.04342554291549138,sampled parents and colorings,24
+5-1-4-5-2,0.27089,0.006892593734375,sampled parents and colorings,24
+5-1-5-1-5,0.18324,0.0006230442740234375,sampled parents and colorings,4
+5-1-5-2-4,0.719,0.008338551904435117,sampled parents and colorings,24
+5-1-5-3-3,7.63437,0.03182388827936033,sampled parents and colorings,24
+5-1-5-4-2,8.06922,0.05886188490044926,sampled parents and colorings,24
+5-1-5-5-1,0.0838,0.058120898085684373,sampled parents and colorings,10
+5-2-1-4-5,0.00989,0.00402614122308889,sampled parents and colorings,24
+5-2-1-5-4,0.13984,0.03351597124896028,sampled parents and colorings,5
+5-2-2-3-5,0.14049,0.03404264770384398,sampled parents and colorings,24
+5-2-2-4-4,0.6689831040314522,0.09049847427658356,sampled parents and colorings,24
+5-2-2-5-3,16.04737,0.13335679589710156,sampled parents and colorings,24
+5-2-3-2-5,0.66315,0.031665250872588736,sampled parents and colorings,24
+5-2-3-3-4,5.0471,0.3943624964524096,sampled parents and colorings,24
+5-2-3-4-3,10.91593,0.30767045211839766,sampled parents and colorings,24
+5-2-3-5-2,5.30022,0.6645145333973848,sampled parents and colorings,24
+5-2-4-1-5,0.04706,0.0034218155356635933,sampled parents and colorings,24
+5-2-4-2-4,1.81278,0.19064751823265844,sampled parents and colorings,24
+5-2-4-3-3,11.64753,0.28333027675325717,sampled parents and colorings,24
+5-2-4-4-2,47.01840560868077,2.6447286916636665,sampled parents and colorings,24
+5-2-4-5-1,2.19805,0.38050946327945623,sampled parents and colorings,24
+5-2-5-1-4,0.13961,0.02211669897082057,sampled parents and colorings,24
+5-2-5-2-3,2.38885,0.07195010206308006,sampled parents and colorings,24
+5-2-5-3-2,72.9038,0.398292467110338,sampled parents and colorings,24
+5-2-5-4-1,53.97355,2.57385687787739,sampled parents and colorings,24
+5-2-5-5,0.96849,0.96849,previous estimate,0
+5-3-1-3-5,0.21175,0.008933768635181668,sampled parents and colorings,12
+5-3-1-4-4,0.50423,0.13509485739512,sampled parents and colorings,19
+5-3-1-5-3,0.45504,0.13509110205357627,sampled parents and colorings,24
+5-3-2-2-5,0.52065,0.05150932084809723,sampled parents and colorings,24
+5-3-2-3-4,2.42317,0.6164582628982478,sampled parents and colorings,24
+5-3-2-4-3,4.30859,0.3306156444593375,sampled parents and colorings,24
+5-3-2-5-2,5.22726,0.6908817447581049,sampled parents and colorings,24
+5-3-3-1-5,0.10302,0.10302,previous estimate,0
+5-3-3-2-4,1.35221,1.35221,previous estimate,0
+5-3-3-3-3,14.21147,1.2870822946156064,sampled parents and colorings,24
+5-3-3-4-2,21.37528,8.949975357680293,sampled parents and colorings,24
+5-3-3-5-1,25.11845,9.32372533047396,sampled parents and colorings,24
+5-3-4-1-4,0.27405,0.04169651612262205,sampled parents and colorings,24
+5-3-4-2-3,5.92824,1.5508660815101643,sampled parents and colorings,24
+5-3-4-3-2,35.80792,5.581954012991624,sampled parents and colorings,24
+5-3-4-4-1,40.17796,12.203494532249742,sampled parents and colorings,24
+5-3-4-5,3.34309,4.693609285941807,sampled parents and colorings,24
+5-3-5-1-3,0.688,0.08852451851331301,sampled parents and colorings,24
+5-3-5-2-2,11.56769,0.9683346802355184,sampled parents and colorings,24
+5-3-5-3-1,31.91374,3.6369120440641405,stratified colorings,16
+5-3-5-4,116.37436,6.930548316380151,sampled parents and colorings,24
+5-4-1-2-5,0.11247,0.01256910625277104,sampled parents and colorings,16
+5-4-1-3-4,0.40045,0.40045,previous estimate,0
+5-4-1-4-3,0.71818,0.38621696745987844,sampled parents and colorings,24
+5-4-1-5-2,1.09965,0.04810043832242687,sampled parents and colorings,24
+5-4-2-1-5,0.06648,0.019455137371329076,sampled parents and colorings,24
+5-4-2-2-4,0.95411,0.4139849742821248,sampled parents and colorings,24
+5-4-2-3-3,3.65718,1.319942775911953,sampled parents and colorings,24
+5-4-2-4-2,5.73205,5.73205,previous estimate,0
+5-4-2-5-1,4.72594,7.501443844524332,sampled parents and colorings,24
+5-4-3-1-4,0.43717,0.042472851008103336,sampled parents and colorings,24
+5-4-3-2-3,4.92019,2.1011373750244147,sampled parents and colorings,24
+5-4-3-3-2,23.16298,23.16298,previous estimate,0
+5-4-3-4-1,25.12803,21.33508909067732,stratified colorings,16
+5-4-3-5,14.50316,1.829649484427874,sampled parents and colorings,24
+5-4-4-1-3,1.16909,1.16909,previous estimate,0
+5-4-4-2-2,13.98541,6.660649730511309,sampled parents and colorings,24
+5-4-4-3-1,36.00061,31.162964302254945,stratified colorings,16
+5-4-4-4,41.51443,9.016911905762296,sampled parents and colorings,24
+5-4-5-1-2,4.63651,0.5534979978071667,sampled parents and colorings,16
+5-4-5-2-1,28.73905,2.1605373814147186,sampled parents and colorings,24
+5-4-5-3,70.79589,2.5971329469032156,sampled parents and colorings,24
+5-5-1-1-5,0.03376,1.0558891510416667e-05,sampled parents and colorings,10
+5-5-1-2-4,0.24172,0.0015688925350442013,sampled parents and colorings,24
+5-5-1-3-3,0.57101,0.007339969828034913,sampled parents and colorings,24
+5-5-1-4-2,0.81647,0.019560530722185002,sampled parents and colorings,24
+5-5-1-5-1,0.64756,0.018496605779193747,sampled parents and colorings,10
+5-5-2-1-4,0.31784,0.023907066632790276,sampled parents and colorings,24
+5-5-2-2-3,3.37478,0.2612401349470046,sampled parents and colorings,24
+5-5-2-3-2,11.12958,0.4128313497470428,sampled parents and colorings,24
+5-5-2-4-1,15.21683,0.3526259263379042,sampled parents and colorings,24
+5-5-2-5,7.21297,0.5452489114391851,sampled parents and colorings,19
+5-5-3-1-3,0.96443,0.08016126232049103,sampled parents and colorings,24
+5-5-3-2-2,11.57333,2.148842664732343,sampled parents and colorings,24
+5-5-3-3-1,29.51368,10.11519755521186,sampled parents and colorings,24
+5-5-3-4,24.56285,4.906268236499919,sampled parents and colorings,24
+5-5-4-1-2,3.5393,0.8474846239459167,sampled parents and colorings,16
+5-5-4-2-1,40.81691,5.639234657777324,sampled parents and colorings,24
+5-5-4-3,61.20749,25.03027816217258,stratified colorings,16
+5-5-5-1-1,13.21404,1.448161778874,sampled parents and colorings,10
+5-5-5-2,72.42941,2.388362530637888,sampled parents and colorings,24

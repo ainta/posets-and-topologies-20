@@ -1,0 +1,18 @@
+{
+  "prior_total_core_hours": 22650.66503427936,
+  "prior_pair_core_hours": 21953.852232855614,
+  "final_pair_core_hours": 2602.8597555279343,
+  "retained_chain_and_width_core_hours": 696.8128014237445,
+  "final_total_core_hours": 3299.672556951679,
+  "projected_speedup": 6.864519022216137,
+  "fivefold_threshold_core_hours": 4530.133006855872,
+  "parent_panel_sensitivity_full_core_hours": [
+    3076.5552912569588,
+    3463.0735192330167
+  ],
+  "server_128_wall_hours_at_80_percent": 32.223364813981235,
+  "one_192_wall_hours_at_80_percent": 21.482243209320824,
+  "six_192_wall_hours_at_80_percent": 3.5803738682201374,
+  "mac_equivalent_pair_workers": 3.9317425173893437,
+  "mac_wall_days": 36.558743196273504
+}

@@ -1,0 +1,784 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{The number of labeled partial orders\\ and topologies on 20 points}
+\author{Sunghyeon Jo}
+\hypersetup{pdfauthor={Sunghyeon Jo},pdftitle={The number of labeled partial orders and topologies on 20 points}}
+\date{November 29, 2026}
+\newcommand{\projectrelease}{\href{https://github.com/ainta/posets-and-topologies-20/releases/tag/v1.0.0}{the version 1.0.0 computational companion}}
+\begin{document}
+\maketitle
+\begin{abstract}
+
+We report a candidate value for the number of labeled partial orders (equivalently, labeled $T_0$ topologies) on 20 points,
+
+\[
+P(20) = 2\,318\,349\,898\,859\,360\,533\,546\,006\,682\,188\,851\,320\,190\,219,
+\]
+
+and obtain the number $T(20)$ of labeled topologies by the Stirling transform,
+
+\[
+T(20) = 2\,444\,993\,644\,239\,788\,020\,763\,559\,347\,254\,270\,305\,422\,234.
+\]
+
+The Erné--Stege moment reduction expresses the remaining contribution in terms of posets on 17 points equipped with three order ideals whose union is the poset. A decomposition by levels and height reduces the count to extensions of posets on at most 11 points. The number of parent-family evaluations decreases by a factor exceeding $3\times10^7$ compared with a direct continuation of Ayala's one-point moment-transfer method. For posets of large height, a weighted chain insertion recurrence sums over the three ideals simultaneously. The reported integers satisfy congruences modulo all primes up to 20, and the intermediate count satisfies congruences modulo all primes up to 17.
+
+\end{abstract}
+\section{Introduction}\label{sec:1}
+
+Let $P(n)$ denote the number of partial orders on $[n]=\{1,\ldots,n\}$, and let $T(n)$ denote the
+number of topologies on the same set. These are sequences A001035 and A000798 in the OEIS \cite{r5}.
+By the Alexandrov correspondence, finite topologies correspond to preorders, and $T_0$ topologies correspond to partial orders. Quotienting a preorder by its equivalence classes gives a partial order on the blocks. Hence
+
+\begin{equation}\label{eq:1}
+T(n)=\sum_{j=0}^{n}S(n,j)P(j),
+\end{equation}
+
+where $S(n,j)$ is a Stirling number of the second kind. Both sequences grow with $\log_2 P(n)\sim n^2/4$ \cite{r6}.
+
+Erné and Stege \cite{r2} expressed the labeled enumeration in terms of moments of the number of
+order ideals of smaller posets. Heitzig and Reinhold \cite{r3} and Brinkmann and McKay \cite{r1}
+used related reductions to advance the labeled counts without generating all posets of the target
+size. Ayala \cite{r4} recently reported $P(19)$ and $T(19)$ by transferring moments from 15-point
+posets to 16-point posets, and also reported the fourth moment on 16 points needed for the next
+step.
+
+For $N=20$, the remaining moment is $G(17,3)$. We first express it in terms of the number of posets with exactly three maximal elements. Removing one complete level, a pair of complete levels, or a longest chain then yields parent posets on at most 11 points. Let $u_m$ denote the number of unlabeled $m$-point posets (A000112). Ayala's one-point transfer, extended to $G(17,3)$, visits $u_{16}=4{,}483{,}130{,}665{,}195{,}087$ parents. The single-level and chain cases each use parents of sizes $0$ through $11$, and the two-level case uses sizes $7$ through $11$. Counting each parent once per applicable family gives at most
+\[
+2\sum_{m=0}^{11}u_m+\sum_{m=7}^{11}u_m=148{,}557{,}770
+\]
+parent-family evaluations, including those in the preceding partial computation. Their ratio exceeds $3\times10^7$. Both counts take the supporting moments of \cite{r4} as inputs. The transfer kernel of \cite{r4} also traverses the ideal lattice of each 16-point parent. The moment $G(16,1)$ and the labeling weight $16!/|\operatorname{Aut}(Q)|\leq16!$ give the lower bound
+\[
+\sum_{Q\in\mathcal P_{16}}d(Q)\geq\frac{G(16,1)}{16!}>1.35\times10^{18}.
+\]
+The extension counts on the smaller parents are developed in Section~\ref{sec:2}. Section~\ref{sec:3} describes the computation and validation, and Section~\ref{sec:4} gives the numerical results.
+
+\section{Method}\label{sec:2}
+
+\subsection{Reduction to posets with three maximal elements}\label{sec:2.1}
+
+For a poset $Q$, let $\mathcal J(Q)$ be its lattice of order ideals (down-sets), and let $d(Q)=|\mathcal J(Q)|$. Taking the maximal elements of an ideal gives a bijection with the antichains of $Q$. Following \cite{r2,r4}, define the antichain-power moments
+
+\begin{equation}\label{eq:2}
+\begin{aligned}
+G(m,k)&=\sum_{Q\text{ on }[m]}d(Q)^k\\
+&=\sum_{Q\in\mathcal P_m}\frac{m!}{|\operatorname{Aut}(Q)|}\,d(Q)^k,
+\end{aligned}
+\end{equation}
+
+where $\mathcal P_m$ is a set of representatives of the unlabeled $m$-point posets. The Erné--Stege identity is
+
+\begin{equation}\label{eq:3}
+\begin{aligned}
+P(N)&=\binom{N+1}{2}P(N-1)\\
+&\quad-\sum_{k=3}^{N}(-1)^k\binom{k-1}{2}\binom{N}{k}G(N-k,k).
+\end{aligned}
+\end{equation}
+
+For $N=20$, the last unknown diagonal entry is $G(17,3)$; the term $G(16,4)$ is available from
+\cite{r4}, and the entries with $m\leq15$ can be obtained from the ideal-count histograms
+accompanying that work.
+
+Let $F(m)$ denote the number of colored posets $(Q,c)$, where $Q$ is a poset on $[m]$ and $c$ is an order-reversing map to the nonempty subsets of $[3]$:
+
+\begin{equation}\label{eq:4}
+\begin{aligned}
+c&:Q\longrightarrow 2^{[3]}\setminus\{\varnothing\},\\
+x\leq_Q y&\implies c(x)\supseteq c(y).
+\end{aligned}
+\end{equation}
+
+Equivalently, $F(m)$ counts ordered triples $(I_1,I_2,I_3)$ of order ideals whose union is $Q$: the
+color of $x$ is the set of indices $i$ with $x\in I_i$.
+
+Let $M_j(N)$ be the number of labeled $N$-point posets with exactly $j$ maximal elements. If three
+maximal elements are prescribed, each of the remaining points must lie below at least one of them.
+Its set of maximal successors is a nonempty color satisfying \eqref{eq:4}. Conversely, adding three
+incomparable maximal elements to a colored poset gives a poset with precisely those three maximal
+elements. Consequently
+
+\begin{equation}\label{eq:5}
+M_3(N)=\binom{N}{3}F(N-3).
+\end{equation}
+
+More generally, $\binom{N}{k}G(N-k,k)$ counts a poset together with a chosen $k$-subset of its
+maximal elements. Inclusion--exclusion gives
+
+\[
+M_3(N)=\sum_{k=3}^{N}(-1)^{k-3}\binom{k}{3}\binom{N}{k}G(N-k,k).
+\]
+
+Substituting this expression in \eqref{eq:3}, and using $\binom{k}{3}-\binom{k-1}{2}=\binom{k-1}{3}$, yields
+
+\begin{equation}\label{eq:6}
+\begin{aligned}
+P(N)&=\binom{N+1}{2}P(N-1)+M_3(N)\\
+&\quad+\sum_{k=4}^{N}(-1)^k\binom{k-1}{3}\binom{N}{k}G(N-k,k).
+\end{aligned}
+\end{equation}
+
+Thus the supporting terms involve only posets on at most $N-4$ points. For $N=20$, combine
+\eqref{eq:1}, \eqref{eq:5}, and \eqref{eq:6} to obtain
+
+\begin{equation}\label{eq:7}
+T(20)=K+1140F(17),
+\end{equation}
+
+with
+
+\[
+\begin{aligned}
+K&=\sum_{j=0}^{19}S(20,j)P(j)+210P(19)\\
+&\quad+\sum_{k=4}^{20}(-1)^k\binom{k-1}{3}\binom{20}{k}G(20-k,k).
+\end{aligned}
+\]
+
+The supporting moments of \cite{r4} give
+
+\[
+K=2029426606645804292970220526846582938956254.
+\]
+
+The computation of $K$ uses the antichain-count histograms through 15 points and the moment $G(16,4)$ from \cite{r4}. It remains to determine $F(17)$.
+
+\subsection{Decomposition by levels and height}\label{sec:2.2}
+
+For a finite poset $R$, the level $\ell(x)$ of a point $x$ is the number of points in a longest chain ending at $x$. We use the levels of Brinkmann and McKay \cite{r1}, numbered from 1. Write $V_i=\{x:\ell(x)=i\}$, $s_i=|V_i|$, and $h=\max_{x\in R}\ell(x)$ for the height of $R$. Each level $V_i$ is an antichain.
+
+\begin{samepage}
+The 17-point colored posets fall into three disjoint cases:
+
+\begin{enumerate}[label=(\roman*)]
+\item $\max_i s_i\geq 6$;
+\item $\max_i s_i\leq 5$ and $h\geq 6$;
+\item $\max_i s_i\leq 5$ and $h\leq 5$.
+\end{enumerate}
+\end{samepage}
+
+In case (i), remove the lowest level of maximum size. In case (ii), remove a chain of length $h$ and use
+the normalization described in Section~\ref{sec:2.5}. In case (iii), fix one pair of levels for each
+ordered profile $(s_1,\ldots,s_h)$, with combined size at least six. One choice is the lowest
+consecutive pair of maximum combined size. The production computation also uses separated pairs,
+according to the profile table described in Section~\ref{sec:2.4}.
+
+\begin{proposition}
+Every parent obtained in this decomposition has at most 11 points.
+\end{proposition}
+
+\begin{proof}
+The first two cases remove at least six points by definition. For the third case, suppose every
+consecutive pair has combined size at most five. Pair the levels starting at $V_1$, leaving the last
+level alone if necessary. Since $h\leq 5$ and every level has size at most five, their total size is
+at most $5\lceil h/2\rceil\leq15$, a contradiction to $|R|=17$. Thus an eligible consecutive pair
+always exists. Any choice with combined size at least six leaves at most eleven points.
+The three cases are exhaustive and disjoint. In (i) the tie-breaking rule and in (iii) the
+choice for the ordered profile determine the removed set uniquely. In (ii) the weighting of longest chains in Section~\ref{sec:2.5} accounts for their multiplicity.
+\end{proof}
+
+After deleting any set of complete levels, each surviving vertex at level $i$ lies at level
+$i-\#\{j<i:V_j\text{ was deleted}\}$. Indeed, a longest chain to a
+later vertex contains one point at every intervening level, so deleting those points provides a chain
+achieving the compressed level. Conversely, any chain in the remaining poset can contain at most one
+vertex of each surviving level. Thus a deletion choice specifies one or two insertion gaps in the compressed profile.
+
+For each $Q\in\mathcal P_m$, isomorphism invariance gives the labeling weight
+
+\begin{equation}\label{eq:8}
+w(Q)=\frac{m!}{|\operatorname{Aut}(Q)|}.
+\end{equation}
+
+The labeling factors for the inserted points are included in each contribution below.
+
+\subsection{Insertion of a single level}\label{sec:2.3}
+
+Let $Q$ be a parent, and fix a gap between two consecutive levels of $Q$ (including the gaps at
+the beginning and end). Let $L$ be the union of levels below the gap and $H=Q\setminus L$. An inserted point $x$ has a strict predecessor set $D\subseteq L$ (an order ideal of $Q$) and a strict successor set $U\subseteq H$ (an order filter, or up-set, of $Q$). The conditions for transitivity through $x$ are
+
+\begin{equation}\label{eq:9}
+d<_Q u\quad\text{for every }d\in D\text{ and }u\in U.
+\end{equation}
+
+If $L$ is nonempty, $D$ must meet the level immediately preceding the gap, so that $x$ has the
+prescribed level. Let $A$ denote the first level above the gap. To raise the level of each point of $A$ by one, require each to have an inserted point as a predecessor. The subsequent levels then shift by one as well.
+
+For a fixed parent coloring $(I_1,I_2,I_3)$, an attachment $(D,U)$ permits a nonempty color $S$ exactly when
+
+\begin{equation}\label{eq:10}
+\{i:U\cap I_i\ne\varnothing\}\subseteq S\subseteq\{i:D\subseteq I_i\}.
+\end{equation}
+
+This follows from the order-reversing condition \eqref{eq:4} applied to the relations from $D$ to
+$x$ and from $x$ to $U$. Thus an attachment type consists of a pair $(D,U)$ and a permitted color
+$S$.
+
+Let $f(X)$ count the types with $U\cap A=X$. If $w$ points are inserted in the same level, they are
+mutually incomparable and their types can be chosen independently, subject to covering $A$.
+Inclusion--exclusion gives the number of extensions as
+
+\begin{equation}\label{eq:11}
+\sum_{B\subseteq A}(-1)^{|A\setminus B|}\left(\sum_{X\subseteq B}f(X)\right)^w.
+\end{equation}
+
+The inner sums are computed by a subset zeta transform. Summing \eqref{eq:11} over the gaps, over
+the parent colorings, and over the unlabeled parents, and multiplying by $\binom{17}{w}w(Q)$, gives
+the contribution $L_w$. Only gaps that make the inserted level the lowest level of maximum size are accepted.
+The three ideals can be treated as an unordered multiset in this kernel: a triple with
+multiplicities $a_1,\ldots,a_j$ receives weight $3!/(a_1!\cdots a_j!)$. This avoids redundant
+evaluations under permutations of the three prescribed maxima.
+
+\noindent\textit{Example.} Suppose $A$ contains two elements, $a$ and $b$, and $N_X$ is the number
+of attachment types whose intersection with $A$ is exactly $X$. Set
+$N=N_{\varnothing}+N_a+N_b+N_{ab}$. The number of ways to insert $w$ labeled points with both $a$
+and $b$ covered is
+
+\[
+N^w-(N_{\varnothing}+N_a)^w-(N_{\varnothing}+N_b)^w+N_{\varnothing}^w.
+\]
+
+This expression counts all admissible insertions of the $w$ labeled points directly.
+
+\subsection{Insertion of two levels}\label{sec:2.4}
+
+In case (iii), let the sizes of the two removed levels be $a,b\leq5$, with $a+b\geq6$,
+and write $m=17-a-b$. Fix a target profile and its deletion pair. We first give the kernel when
+the two deleted levels are consecutive and hence occupy the same gap of the parent.
+
+An attachment type for either new level is described by $(D,U,S)$ as in Section~\ref{sec:2.3}. For
+the first level, $D$ must meet the immediately preceding level of $Q$, unless the insertion is at the
+beginning. Every point of the second level must have a predecessor in the first level. Every point
+in the first surviving level above the gap must have a predecessor in the second inserted level.
+
+A relation $x<y$ from the first new level to the second is permissible if and only if
+
+\begin{equation}\label{eq:12}
+D_x\subseteq D_y,\qquad U_y\subseteq U_x,\qquad S_y\subseteq S_x.
+\end{equation}
+
+These are precisely the transitivity and coloring conditions for adding this relation. Because all
+other relations run through the fixed parent and there are only two inserted levels, permissible
+edges may be chosen independently subject to the preceding coverage constraints. Encode a type as a
+subset of $m+3$ coordinates by
+
+\[
+t(D,U,S)=D\cup(H\setminus U)\cup([3]\setminus S),
+\]
+
+using separate coordinates for parent points and colors. Then \eqref{eq:12} is simply $t_x\subseteq t_y$.
+
+Fix an ordered choice of second-level types $t_1,\ldots,t_b$, and reject it if their successor
+filters fail to cover the first surviving level above the gap. For a subset $C$ of $[b]$, let
+
+\[
+g(C)=\#\left\{\text{first-level types }t:t\subseteq\bigcap_{j\in C}t_j\right\}.
+\]
+
+For $C=\varnothing$, $g(C)$ is the number of all admissible first-level types. A first-level point
+can choose its type and any incident-edge set $C$, so that restricting its neighbors to
+$B\subseteq[b]$ gives
+
+\[
+q(B)=\sum_{C\subseteq B}g(C).
+\]
+
+Requiring every second-level point to have a predecessor yields the kernel
+
+\begin{equation}\label{eq:13}
+\sum_{B\subseteq[b]}(-1)^{b-|B|}q(B)^a.
+\end{equation}
+
+Sum \eqref{eq:13} over second-level type multisets with their multinomial multiplicities, over
+colorings and admissible gaps, and over $Q$ with the factor $w(Q)\binom{17}{a}\binom{17-a}{b}$. In
+the native implementation the type inclusions and intersections are represented by bit masks; the
+inner subset sums admit a zeta transform on at most five coordinates. The pair contribution is split
+by the parent size $m$, which ranges from 7 to 11.
+
+\medskip\noindent\textit{Separated levels.}
+Number a parent gap by the number of surviving levels below it. For gaps $j<k$, let $x$ be a
+point inserted in the lower gap and $y$ a point inserted in the upper gap. Its own gap specifies
+the allowed predecessor and successor levels for each attachment. Conditions
+\eqref{eq:9} and \eqref{eq:10} apply at both gaps. Each inserted point needs a predecessor
+on the level immediately below it, except at the bottom. Every point on the first surviving level
+above either gap must have a predecessor in the corresponding inserted level. These witnesses
+give the prescribed levels to the reconstructed poset by induction from the bottom.
+
+For fixed attachment types, $x<y$ is forced precisely when $U_x\cap D_y\ne\varnothing$:
+any point of this intersection witnesses $x<z<y$. If the intersection is empty, the relation
+is optional when all three inclusions in \eqref{eq:12} hold, and forbidden otherwise.
+Indeed, the strict predecessor and successor sets on the parent are ideals and filters, and
+\eqref{eq:9} enforces transitivity through each inserted vertex. A path through a surviving
+vertex between $x$ and $y$ yields a forced edge. Adding an eligible optional edge preserves
+the parent attachments by the inclusions in \eqref{eq:12}. A chain contains at most one
+point from each inserted level, so these choices impose no further conditions on one another.
+Thus a fixed labeled assignment of types satisfying the witnesses contributes $2^e$, where
+$e$ is the number of optional pairs. Summing with the same label and automorphism factors gives
+the separated-level count.
+
+\medskip\noindent\textit{Production choice.}
+There are 340 ordered profiles of 17 with at most five parts, each between one and five.
+The table \texttt{bench/routes.csv} in the counter \cite{r12} specifies one deletion pair per
+profile. Its zero-based gap indices $j,k$ give deleted level numbers $j+1,k+2$ in the full
+profile. In 138 profiles the deleted levels are consecutive and in 202 they are separated.
+Each pair has combined size from six to ten. For 179 profiles, the parent size differs from
+the size obtained by deleting a largest consecutive pair. For example, on $(5,5,3,4)$ the
+production rule deletes levels two and four and leaves eight points. The consecutive rule
+deletes levels one and two and leaves seven. Either fixed rule counts each poset exactly once,
+since deleting its prescribed levels recovers a unique parent and the induced attachment data.
+The subtotals $B_m$ below always use the production choice.
+
+\subsection{Insertion of a longest chain}\label{sec:2.5}
+
+In case (ii), choose a chain $x_1<\cdots<x_h$ of maximum length $h$ and let $Q$ be the induced poset
+on the $m=17-h$ other vertices. For each $x_i$ let $D_i$ be its strict parent predecessors and let
+$J_i$ be the complement in $Q$ of its strict parent successors. Both are order ideals of $Q$.
+Admissible pairs $(D,J)$ satisfy $D\subseteq J$ and every element of $D$ is below every element of
+$Q\setminus J$. Transitivity along the new chain requires
+
+\begin{equation}\label{eq:14}
+D_1\subseteq\cdots\subseteq D_h,\qquad J_1\subseteq\cdots\subseteq J_h.
+\end{equation}
+
+It suffices to insert one chain point at a time. After inserting $x_i$, maintain $E_i$, the set of
+parent vertices assigned to levels at most $i$, and $R_i$, those assigned to level $i$. Start with
+$E_0=R_0=\varnothing$. For a parent vertex $y$ let $\operatorname{pred}_Q(y)$ be its strict
+predecessors, and define
+
+\[
+\operatorname{avail}(E)=\{y\in Q\setminus E:\operatorname{pred}_Q(y)\subseteq E\}.
+\]
+
+For a new pair $(D_i,J_i)$ satisfying \eqref{eq:14}, require $D_i\subseteq E_{i-1}$ and set
+
+\begin{equation}\label{eq:15}
+R_i=\operatorname{avail}(E_{i-1})\cap J_i,\qquad E_i=E_{i-1}\cup R_i.
+\end{equation}
+
+The points of $R_i$ are the previously unassigned parent points whose parent predecessors lie in $E_{i-1}$ and whose chain predecessors lie among $x_1,\ldots,x_{i-1}$. They are precisely the parent points at level $i$. The condition $D_i\subseteq E_{i-1}$ ensures that $x_i$ lies at level $i$. Retain transitions with $|R_i|\leq4$ and require $E_h=Q$ at termination. Each resulting poset has height $h$ and level sizes at most five. The number of unassigned points also gives a bound on the remaining level capacities.
+
+To account for the multiplicity of longest chains, define a probability distribution on them: choose a point at level $h$ uniformly, and then choose
+a predecessor from each preceding level uniformly, proceeding down the chain. The probability of a
+particular chain is
+
+\begin{equation}\label{eq:16}
+\alpha=\frac{1}{1+|R_h|}\prod_{i=2}^{h}\frac{1}{1+|D_i\cap R_{i-1}|}.
+\end{equation}
+
+Each denominator counts the admissible predecessor choices or the top level choices, including the
+distinguished chain point. The probabilities of all longest chains sum to one. Thus, if the
+extensions are summed with weight $\alpha$ and over all choices of ordered chain labels, each
+labeled colored poset contributes precisely once.
+
+To avoid fractions inside the recurrence, put
+
+\[
+\delta=\operatorname{lcm}(1,2,3,4,5)=60.
+\]
+
+At transition $i\geq2$ multiply by $\delta/(1+|D_i\cap R_{i-1}|)$, and at termination multiply by
+$\delta/(1+|R_h|)$. The resulting integer sum for a parent is $\delta^h$ times its
+probability-weighted count. After multiplication by $(17!/m!)w(Q)$ and summation over all parents of
+size $m$, division by $60^{h}$ gives the chain contribution $C_m$. The factor $17!/m!$ assigns
+distinct labels to the ordered chain. The division is exact after summing all parents of a given size, so the batch numerators are accumulated before division.
+
+\subsection{Summation over the three ideals}\label{sec:2.6}
+
+The recurrence of Section~\ref{sec:2.5} can sum over the three covering ideals simultaneously by grouping them according to their intersections with the inserted chain.
+
+For one of the three colors, its intersection with the new chain is a prefix of length $r$, where
+$0\leq r\leq h$. Its restriction to $Q$ must be an ideal $I$ satisfying
+
+\begin{equation}\label{eq:17}
+D_r\subseteq I\subseteq J_{r+1},
+\end{equation}
+
+where $D_0=\varnothing$ and $J_{h+1}=Q$. The last point of the prefix imposes the lower bound, and the first point beyond the prefix imposes the upper bound. By \eqref{eq:14}, these bounds suffice for the entire chain. The three prefix lengths must have maximum
+$h$, since every new chain point needs a nonempty color.
+
+The union of the three parent ideals is an order ideal, so coverage of the maximal elements is equivalent to coverage of $Q$. Let $M$ be the maximal elements of $Q$.
+For each subset $Z$ of $M$, exclude $Z$ from every parent ideal, and sum with sign $(-1)^{|Z|}$.
+Precompute
+
+\begin{equation}\label{eq:18}
+W(D,J)=\#\{I\in\mathcal J(Q):D\subseteq I\subseteq J\}.
+\end{equation}
+
+When a color ends between $x_{i-1}$ and $x_i$, \eqref{eq:17} gives $W(D_{i-1},J_i\setminus Z)$
+choices. If $a$ colors are active and $b$ remain active at this boundary, the color transition
+multiplies the state by
+
+\begin{equation}\label{eq:19}
+\binom{a}{b}W(D_{i-1},J_i\setminus Z)^{a-b},\qquad 1\leq b\leq a\leq 3.
+\end{equation}
+
+Initialize the recurrence with all three colors active. At the end, for $b$ remaining active colors
+multiply by $W(D_h,Q\setminus Z)^b$. The condition $b\geq1$ at each chain point imposes coverage of
+the entire chain. The outer inclusion--exclusion over $Z$ imposes coverage of $Q$. Each labeled
+triple of ideals and each triple of prefix lengths is counted once.
+
+Each state of the chain recurrence carries three coefficients, indexed by the number of active colors. For fixed $E$ and $R$, the
+predecessor-state sums can first be performed over $J_{\mathrm{old}}\subseteq J_{\mathrm{new}}$,
+then the color transition \eqref{eq:19} is applied, and finally the sums over
+$D_{\mathrm{old}}\subseteq D_{\mathrm{new}}$ are performed. These two cumulative sums are
+implemented by zeta transforms on the admissible placement lattice. Structural twins in the parent
+(vertices having identical strict predecessor and successor sets) permit additional state
+symmetries, including the grouping of missing-color sets $Z$.
+
+The earlier implementation archive \cite{r11} contains a compiled-plan and a streamed form of this
+recurrence. The prototype bounds the nonnegative per-parent numerator before evaluating it in unsigned 128-bit arithmetic and uses multiprecision integers for the outer sums. The bound is obtained by ignoring parent
+comparabilities and bounding the number of possible chain predecessor/successor cuts and nonempty
+colors of each parent vertex. Cancellation in the inclusion--exclusion can therefore be performed
+modulo $2^{128}$, since the nonnegative final count is bounded above by $2^{128}-1$.
+
+\section{Computation and validation}\label{sec:3}
+
+\subsection{Assembly and computation}\label{sec:3.1}
+
+In the notation of Section~\ref{sec:2}, write
+
+\begin{equation}\label{eq:20}
+F(17)=\sum_{w=6}^{17}L_w+\sum_{m=0}^{11}C_m+\sum_{m=7}^{11}B_m,
+\end{equation}
+
+where $B_m$ is the two-level contribution assigned to parent size $m$ by the production profile table, $C_m$ the longest-chain contribution, and $L_w$ the single-level contribution for an inserted level of size $w$. Define
+
+\[
+F_0=\sum_{w=8}^{17}L_w+\sum_{m=0}^{6}C_m,\qquad A=K+1140F_0.
+\]
+
+The offset recorded in the final manifest \cite{r12} is
+
+\[
+A=2056724075638691818203619612070685069974714.
+\]
+
+Together with $K$ from Section~\ref{sec:2.1}, this gives
+
+\[
+F_0=23945148239375022134560601073773799139.
+\]
+
+Thus the remaining computation has the form
+
+\begin{equation}\label{eq:21}
+T(20)=A+1140(C+B+L_6+L_7),
+\end{equation}
+
+where $C=\sum_{m=7}^{11}C_m$ and $B=\sum_{m=7}^{11}B_m$.
+
+The final sweep uses fixed-width records of parent posets, divided into contiguous ranges. The
+parent population sizes are given in Table~\ref{tab:1}. The reference implementations use isomorphism-free parent generation and automorphism weights. The production manifest records SHA-256 fingerprints for the five parent files and the counter archive.
+
+\begin{table}[htbp]
+\centering
+\caption{Parent populations and evaluated families.}
+\label{tab:1}
+\normalsize
+\begin{tabular}{rrl}
+\toprule
+$m$ & Unlabeled parents & Families \\
+\midrule
+7 & 2,045 & chain, pair \\
+8 & 16,999 & chain, pair \\
+9 & 183,231 & chain, pair \\
+10 & 2,567,284 & chain, pair, $L_7$ \\
+11 & 46,749,427 & chain, pair, $L_6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The population figures agree with A000112 \cite{r5}. Including parents with zero contribution, the sweep comprises 148,354,683 parent-family evaluations. The manifest divides these evaluations
+into 280,412 tasks, grouped into 35,052 checkpoints. Each checkpoint consists of at most eight
+tasks. Each task returns its parent count, integer numerator and denominator. For chain tasks the
+denominator is $60^{17-m}$; for the other families it is one. Task outputs are summed before
+division.
+
+The archived run began at 02:46:45 UTC on 29 November 2026 and its result was recorded at 08:59:41
+UTC, an elapsed time of 6\,h 12\,min 56\,s. Four EC2 Spot instances ran in the Ohio and Seoul
+regions. Their combined instance lifetimes amount to approximately 23.69 instance-hours; the price
+history gives an estimated EC2 compute charge of US\$23.75 for the final sweep. The estimate covers the four instances during this run.
+
+\subsection{Validation}\label{sec:3.2}
+
+We validate the supporting moments, compare the extension recurrences on smaller instances, check the execution ledger, and derive congruences for the three counts.
+
+\noindent\textit{Supporting moments.} The antichain-count histograms in the repository accompanying \cite{r4} give $G(m,20-m)$ by summation for $1\leq m\leq15$. The empty poset gives $G(0,20)=1$, and \cite{r4} gives $G(16,4)$. We recomputed the constant $K$ of \eqref{eq:7} from these data and the labeled counts through 19 points, recovering its reported value exactly. The Stirling sum over $j<20$ in \eqref{eq:1} also agrees with the value given in Section~\ref{sec:4}.
+
+\noindent\textit{Small instances.} The three-case Python reference algorithm \cite{r9} was run for
+$(n,t)=(3,3),(4,3),(5,3),(6,3),(7,4),(8,4)$, where $t$ is the removal threshold. In each case the
+single-level, chain, and two-level contributions sum to the tabulated value of $F(n)$. For an
+independent calculation of these sums, one can count $F$ directly from the ideals of each parent:
+
+\begin{equation}\label{eq:22}
+F(n)=\sum_{Q\in\mathcal P_n}w(Q)\sum_{Z\subseteq\operatorname{Max}(Q)}(-1)^{|Z|}d(Q\setminus Z)^3.
+\end{equation}
+
+In \eqref{eq:22}, removing maximal vertices $Z$ leaves an order ideal, so its ideals are precisely
+the ideals of $Q$ avoiding $Z$. Evaluation of this expression with the small weighted-parent
+generator recovered every value below through $n=8$ and also the known labeled parent counts. This
+checks the reference decomposition without using its three insertion recurrences.
+
+\begin{table}[htbp]
+\centering
+\caption{Direct and decomposed colored-poset counts.}
+\label{tab:2}
+\normalsize
+\begin{tabular}{rrr}
+\toprule
+$n$ & $F(n)$ & $P(n)$ \\
+\midrule
+0 & 1 & 1 \\
+1 & 7 & 1 \\
+2 & 87 & 3 \\
+3 & 1783 & 19 \\
+4 & 57459 & 219 \\
+5 & 2816707 & 4231 \\
+6 & 204959247 & 130023 \\
+7 & 21724257583 & 6129859 \\
+8 & 3304165604379 & 431723379 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $n=0,1,2$ we use the direct formula; the remaining six rows also agree with the three-case decomposition. The two calculations use the same parent generator and distinct counting recurrences.
+
+\noindent\textit{Kernel comparisons.} The prototype of Section~\ref{sec:2.6} \cite{r11} agrees with the Python reference on 72 small weighted cases and with the recurrence evaluated separately for each coloring on three target-size parents. Its compiled and streamed variants also agree on ten parent posets from the benchmark data. The two-level and chain kernels in \cite{r10} have additional CPU/GPU comparisons. The production archive
+records five complete 17-point profile comparisons using the consecutive and production deletion rules.
+A fresh build reproduced the common total $26725380607008008665222083112512$ for profile $(5,1,1,5,5)$.
+The release verifier also checks the literal C++ table against the CSV, verifies unique coverage of
+all 340 ordered profiles, and checks the size and positions of every removed pair.
+
+\noindent\textit{Completeness of the task ledger.} Every checkpoint in the manifest occurs exactly
+once in the final receipt ledger. For every family and parent size, sorting the reported ranges
+produces the entire parent index interval without gaps or overlaps. The per-size chain numerators
+are exactly divisible by their prescribed denominators. The archive verifier also checks ten
+recorded replay outputs, spanning all four final families. A fresh execution of the verifier
+recovered the reported $T(20)$.
+
+\noindent\textit{Prime congruences.} For each prime $p\leq20$, act on the labels by a $p$-cycle. All
+orbits under this action have size one or $p$, so the count modulo $p$ is the number of invariant
+objects modulo $p$. In an invariant partial order, the $p$ moved points must be pairwise
+incomparable (a comparability inside a prime cyclic orbit would imply a strict directed cycle), and
+they have identical relations to each fixed point. They can therefore be replaced by a single
+distinguished point, giving a bijection with partial orders on $21-p$ points. It follows that
+
+\begin{equation}\label{eq:23}
+P(20)\equiv P(21-p)\pmod p.
+\end{equation}
+
+This congruence is also recorded in \cite{r5}. For preorders, the cyclic orbit is either one
+equivalence class or consists of $p$ pairwise incomparable points. In the first case it may be
+collapsed to a distinguished point in an arbitrary preorder on $21-p$ points. In the second case the
+collapsed point must belong to a singleton equivalence class; the other $20-p$ points may be
+partitioned into $k$ blocks and ordered along with that point. Consequently
+
+\begin{equation}\label{eq:24}
+T(20)\equiv T(21-p)+\sum_{k=0}^{20-p}S(20-p,k)P(k+1)\pmod p.
+\end{equation}
+
+The right sides of \eqref{eq:23} and \eqref{eq:24} involve only known counts. Both reported values agree with the predicted residues for all eight primes in Table~\ref{tab:3}. Since $1140=2^2\cdot3\cdot5\cdot19$, the tests at $p=2,3,5,19$ constrain the supporting constant $K$ in \eqref{eq:7}. For fixed $K$, the other four primes constrain $F(17)$ modulo $7\cdot11\cdot13\cdot17=17017$.
+
+The colored-poset count admits a direct congruence. For any prime $p\leq n$, let a $p$-cycle act on the labels of the pairs $(Q,c)$ counted by $F(n)$. In a fixed pair, the moved points form an antichain, have identical order relations with every fixed point, and have the same color. Collapsing them to a single distinguished point gives a bijection with the pairs counted by $F(n-p+1)$. Thus
+
+\begin{equation}\label{eq:25}
+F(n)\equiv F(n-p+1)\pmod p,\qquad p\leq n.
+\end{equation}
+
+Iterating \eqref{eq:25} gives $F(17)\equiv F(1+(16\bmod(p-1)))\pmod p$ for all primes $p\leq17$. The indices on the right are $1$, $5$ or $7$, whose values appear in Table~\ref{tab:2}. All seven residues agree with the reported $F(17)$, including the additional tests modulo 2, 3 and 5. Together these directly constrain the colored-poset count modulo $510510$.
+
+\begin{table}[htbp]
+\centering
+\caption{Congruence checks. Each entry is the predicted residue, which agrees with the reported count.}
+\label{tab:3}
+\normalsize
+\begin{tabular}{rrrr}
+\toprule
+$p$ & $P(20)\bmod p$ & $T(20)\bmod p$ & $F(17)\bmod p$ \\
+\midrule
+2 & 1 & 0 & 1 \\
+3 & 0 & 2 & 1 \\
+5 & 4 & 4 & 2 \\
+7 & 3 & 6 & 5 \\
+11 & 6 & 6 & 6 \\
+13 & 9 & 7 & 10 \\
+17 & 15 & 5 & 7 \\
+19 & 3 & 7 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility}\label{sec:3.3}
+
+We rebuilt the production counter and regenerated the ten single-level subtotals
+$L_8,\ldots,L_{17}$ and the seven chain subtotals $C_0,\ldots,C_6$. Their sum reproduced
+$F_0$ in Section~\ref{sec:3.1}, and $K+1140F_0$ reproduced the ledger offset. The companion
+release supplies the production sources, the receipt ledger, the small reference implementations,
+and commands for regenerating the parent files and recomputing every task \cite{r9,r10,r11,r12}.
+The five regenerated byte streams matched the SHA-256 fingerprints used in the final sweep.
+
+These checks use the production generator and counting code. The ledger verifies the assembly
+of the recorded contributions; the profile comparisons exercise selected cases with different
+deletion choices. A complete enumeration with an independently implemented counter would provide
+a further check of both the parent representatives and the extension counts. We retain candidate
+status for the reported integers.
+
+\section{Results}\label{sec:4}
+
+Table~\ref{tab:4} records the four contributions computed in the final run.
+
+\begin{table}[htbp]
+\centering
+\caption{Contributions computed in the final run.}
+\label{tab:4}
+\normalsize
+\begin{tabular}{lr}
+\toprule
+Family & Contribution \\
+\midrule
+Longest chain & 15186625384692001386262689078314608800 \\
+Two levels & 101635434225298878739381541450025401832 \\
+$L_6$ & 147837722682718033025381053738390873488 \\
+$L_7$ & 75927558585445650498044658876764936448 \\
+Sum & 340587340878154563649069943143495820568 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:5} gives the chain and two-level contributions by parent size, including the labeling weights and the chain normalization.
+
+\begin{table}[htbp]
+\centering
+\caption{Contributions by parent size. The $B_m$ column uses the production profile table.}
+\label{tab:5}
+\small
+\begin{tabular}{rrr}
+\toprule
+$m$ & $C_m$ & $B_m$ \\
+\midrule
+7 & 36722353227879739306161321446400 & 6758635362362461876348280405150015040 \\
+8 & 1591435824017943055724226785370240 & 29007609458299633813754790286341462720 \\
+9 & 51806508686116658605662141688197120 & 36129268608737801992067373540886746600 \\
+10 & 1139882781801598437140188115638773600 & 27450572240477842025467067055282869472 \\
+11 & 13993307936027040467721808432880821440 & 2289348555421139031744030162364308000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Inserting the sums in \eqref{eq:21} gives the recorded topology count
+
+\[
+T(20)=2444993644239788020763559347254270305422234.
+\]
+
+From the previously available labeled partial-order counts through 19 points, the contribution of the non-$T_0$ spaces is
+
+\[
+\sum_{j=0}^{19}S(20,j)P(j)=126643745380427487217552665065418985232015.
+\]
+
+Subtracting it from $T(20)$ by \eqref{eq:1} yields
+
+\[
+P(20)=2318349898859360533546006682188851320190219.
+\]
+
+The same assembly, using the recorded $K$ in \eqref{eq:7}, determines $F(17)$. The principal
+numerical outputs are collected in Table~\ref{tab:6}.
+
+\begin{table}[htbp]
+\centering
+\caption{Reported values and the supporting colored-poset count.}
+\label{tab:6}
+\normalsize
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+$P(20)$ & 2318349898859360533546006682188851320190219 \\
+$T(20)$ & 2444993644239788020763559347254270305422234 \\
+$F(17)$ & 364532489117529585783630544217269619707 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two entries correspond to the proposed terms A001035$(20)$ and A000798$(20)$, respectively. The value of $P(20)$ gives $\log_2 P(20)\approx140.734$, compared with $\log_2 P(19)\approx128.93$ in \cite{r4}.
+
+\section{Concluding remarks}\label{sec:5}
+
+The enumeration of 17-point colored posets reduces to extension counts over parents on at most 11 points. Inserting one level, a pair of levels, or a longest chain gives three disjoint contributions. The chain recurrence sums the three covering ideals through three coefficients per state. Each contribution is additive over the unlabeled parent posets, allowing parallel evaluation.
+
+The mathematical decomposition extends to other choices of the size and removal threshold. In
+particular, for $n$ colored points and threshold $t$, the same three-case argument is exhaustive
+when
+
+\[
+n>(t-1)\left\lceil\frac{t-1}{2}\right\rceil.
+\]
+
+The parents then have size at most $n-t$. This gives a general decomposition for counting colored posets, with the extension recurrences adapted to the chosen threshold.
+
+\section*{Data availability}
+
+The numerical result is recorded in \path{data/T20-result.json}. The verification archive
+contains the production manifest, the task receipts, ten replay outputs, the verifier, and
+a summary of compute usage. From the root of the repository, run
+
+\begin{verbatim}
+python3 scripts/verify_archive.py data/T20-verification.zip
+\end{verbatim}
+
+The manifest has SHA-256 fingerprint
+
+\begin{center}\small\texttt{a6dbeba97021448621f888f68abc0721012f7b697cce625b50771505a898cdc7}\end{center}
+
+and identifies a separate production counter archive by the fingerprint
+
+\begin{center}\small\texttt{6895d4678b7e1a3062e1105181a85dee98b1ab0db49f21b8d906b840b2b0ec4d}\end{center}
+
+The companion contains the source of the counter, the generator recipe, the offset verifier,
+and a replay driver for the complete ledger. The README gives the dependency versions and commands.
+The tagged release is available at \url{https://github.com/ainta/posets-and-topologies-20/releases/tag/v1.0.0}. Reference implementations and comparison data are listed in \cite{r9,r10,r11}.
+
+\section*{Use of generative AI}
+
+ChatGPT contributed substantially to the discovery and development of the counting method, the checking of mathematical identities and numerical results, and the preparation of the manuscript. Codex assisted with the implementation and computational experiments.
+
+\begin{thebibliography}{12}
+
+\bibitem{r1} G. Brinkmann and B. D. McKay, \emph{Posets on up to 16 points}, Order 19 (2002), 147--179.
+
+\bibitem{r2} M. Erné and K. Stege, \emph{Counting finite posets and topologies}, Order 8 (1991), 247--265.
+
+\bibitem{r3} J. Heitzig and J. Reinhold, \emph{The number of unlabeled orders on fourteen elements}, Order 17 (2000), 333--341.
+
+\bibitem{r4} R. Ayala, \emph{The number of labeled partial orders and topologies on 19 points}, \href{https://arxiv.org/abs/2606.31526}{arXiv:2606.31526} (2026). \href{https://github.com/Rafael-Ayala/posets-and-topologies-19/tree/704b5eab45ded166ed8fbfa4ed3de81b5eed5ee5}{Accompanying code and data, pinned revision}.
+
+\bibitem{r5} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequences A001035, A000798 and A000112, \url{https://oeis.org/}.
+
+\bibitem{r6} D. J. Kleitman and B. L. Rothschild, \emph{Asymptotic enumeration of partial orders on a finite set}, Trans. Amer. Math. Soc. 205 (1975), 205--220.
+
+\bibitem{r7} B. D. McKay, \emph{Isomorph-free exhaustive generation}, J. Algorithms 26 (1998), 306--324.
+
+\bibitem{r8} B. D. McKay and A. Piperno, \emph{Practical graph isomorphism, II}, J. Symbolic Comput. 60 (2014), 94--112.
+
+\bibitem{r9} S. Jo, Three-case reference enumeration and partial level counts,
+\path{reference/three_maxima/}, in \projectrelease.
+
+\bibitem{r10} S. Jo, CPU/GPU kernel implementations and comparison data,
+\path{reference/cpu_gpu/}, in \projectrelease.
+
+\bibitem{r11} S. Jo, Color-summed chain prototype and comparison data,
+\path{reference/color_summed_chain/}, in \projectrelease.
+
+\bibitem{r12} S. Jo, Production counter, route table, task manifest, and result ledger,
+\path{counter/}, \path{data/}, and \path{scripts/}, in \projectrelease.
+
+\end{thebibliography}
+\end{document}

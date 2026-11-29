@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this computational companion and its accompanying manuscript."
+type: software
+title: "The number of labeled partial orders and topologies on 20 points"
+authors:
+  - family-names: Jo
+    given-names: Sunghyeon
+version: "1.0.0"
+date-released: "2026-11-29"
+repository-code: "https://github.com/ainta/posets-and-topologies-20"
+url: "https://github.com/ainta/posets-and-topologies-20/releases/tag/v1.0.0"

@@ -1,0 +1,181 @@
+#include "../speedups/adjacent_native.cpp"
+#include "six_chain.hpp"
+#include "streamed_chain.hpp"
+
+static uint64_t binomial(int n, int k) { return fac[n] / fac[k] / fac[n - k]; }
+static Exact pair_term(const Parent &p, int n, int threshold) {
+  if (p.layers.size() + 2 >= size_t(threshold))
+    return 0;
+  for (int w : p.size)
+    if (w >= threshold)
+      return 0;
+  Exact sum = 0;
+  for (int a = 1; a < threshold; ++a) {
+    int b = n - p.m - a;
+    if (b < 1 || b >= threshold || a + b < threshold)
+      continue;
+    Mask lower = 0;
+    for (int j = 0; j <= (int)p.layers.size(); ++j) {
+      vector<int> ranks = p.size;
+      ranks.insert(ranks.begin() + j, {a, b});
+      int first = 0;
+      for (int k = 1; k + 1 < (int)ranks.size(); ++k)
+        if (ranks[k] + ranks[k + 1] > ranks[first] + ranks[first + 1])
+          first = k;
+      if (first == j) {
+        Mask prev = j ? p.layers[j - 1] : 0,
+             nex = j < (int)p.layers.size() ? p.layers[j] : 0;
+        auto admissible = places(p, lower);
+        Exact gap = 0;
+        for (auto col : p.colors) {
+          vector<Mask> A, B;
+          for (auto attach : admissible) {
+            unsigned opt = allowed(attach, col, p.full);
+            for (; opt; opt &= opt - 1) {
+              int s = __builtin_ctz(opt);
+              Mask x = attach.D | (attach.J & ~lower) | ((7u ^ s) << p.m);
+              B.push_back(x);
+              if (!prev || (attach.D & prev))
+                A.push_back(x);
+            }
+          }
+          char out[48];
+          if (adjacent_count(A.data(), A.size(), B.data(), B.size(), p.m, nex,
+                             a, b, out, sizeof out))
+            throw runtime_error("invalid adjacent-layer transfer");
+          gap += Exact(out) * col.weight;
+        }
+        sum += gap * binomial(n, a) * binomial(n - a, b);
+      }
+      if (j < (int)p.layers.size())
+        lower |= p.layers[j];
+    }
+  }
+  return sum;
+}
+int main(int argc, char **argv) {
+  if (argc != 5)
+    return 2;
+  string mode = argv[1];
+  const int n = stoi(argv[2]), threshold = stoi(argv[3]), m = stoi(argv[4]);
+  if (n < 1 || n > 17 || threshold < 2 || threshold > 6 || m < 0 || m > 11 ||
+      m > n || (mode != "chain" && mode != "pair"))
+    return 2;
+  init_model();
+  Exact total = 0;
+  uint64_t parents_read = 0;
+  int h = n - m, b = threshold - 1;
+  int den = 1;
+  for (int i = 2; i <= b; ++i)
+    den = lcm(den, i);
+  auto add = [&](vector<Mask> pred, uint64_t labels) {
+    ++parents_read;
+    Parent p(pred);
+    if (mode == "pair") {
+      total += labels * pair_term(p, n, threshold);
+      return;
+    }
+    if (h < threshold || h * b < n || p.remaining_height[0] > h)
+      return;
+    Exact subtotal = 0;
+    unique_ptr<ChainPlan> plan;
+    if (p.ideals.size() <= 512)
+      plan = make_unique<ChainPlan>(
+          p, h, b, p.ideals.size() > 320 ? 12000000 : SIZE_MAX);
+    if (plan && !plan->budget_exceeded) {
+      if (m == 11 && h == 6 && b == 5) {
+        SixChain small(*plan);
+        for (auto col : p.colors)
+          subtotal += Exact(small.evaluate(col)) * col.weight;
+      } else {
+        for (auto col : p.colors)
+          subtotal += Exact(plan->evaluate(col)) * col.weight;
+      }
+    } else {
+      plan.reset();
+      StreamedChain streamed(p, h, b);
+      for (auto col : p.colors)
+        subtotal += Exact(streamed.evaluate(col)) * col.weight;
+    }
+    total += labels * subtotal;
+  };
+  if (m == 0)
+    add({}, 1);
+  else {
+    graph g[16];
+    int size, words;
+    boolean directed;
+    while (readgg(stdin, g, 0, &words, &size, &directed)) {
+      if (size != m || !directed)
+        throw runtime_error("expected genposetg m t input");
+      vector<Mask> pred(m);
+      for (int i = 0; i < m; ++i) {
+        setword row = g[i * words];
+        while (row) {
+          int j;
+          TAKEBIT(j, row);
+          if (j <= i)
+            throw runtime_error("topological order required");
+          pred[j] |= pred[i] | (1u << i);
+        }
+      }
+      vector<int> ranks(m);
+      vector<int> widths;
+      for (int i = 0; i < m; ++i) {
+        for (Mask x = pred[i]; x; x &= x - 1)
+          ranks[i] = max(ranks[i], ranks[__builtin_ctz(x)] + 1);
+        if (ranks[i] == (int)widths.size())
+          widths.push_back(0);
+        ++widths[ranks[i]];
+      }
+      bool possible =
+          (mode == "chain")
+              ? (h >= threshold && h * b >= n && widths.size() <= size_t(h))
+              : (widths.size() + 2 < size_t(threshold) &&
+                 *max_element(widths.begin(), widths.end()) < threshold);
+      if (possible && mode == "pair") {
+        possible = false;
+        for (int a = 1; a < threshold && !possible; ++a) {
+          int b = n - m - a;
+          if (b < 1 || b >= threshold || a + b < threshold)
+            continue;
+          for (int j = 0; j <= (int)widths.size(); ++j) {
+            vector<int> r = widths;
+            r.insert(r.begin() + j, {a, b});
+            bool ok = true;
+            for (int k = 0; k + 1 < (int)r.size(); ++k)
+              if (r[k] + r[k + 1] > a + b ||
+                  (k < j && r[k] + r[k + 1] == a + b))
+                ok = false;
+            if (ok) {
+              possible = true;
+              break;
+            }
+          }
+        }
+      }
+      if (!possible) {
+        ++parents_read;
+        continue;
+      }
+      static DEFAULTOPTIONS_DIGRAPH(options);
+      statsblk stats;
+      int lab[16], partition[16], orbits[16];
+      densenauty(g, lab, partition, orbits, &options, &stats, words, m,
+                 nullptr);
+      uint64_t aut = llround(stats.grpsize1 * pow(10., stats.grpsize2));
+      if (!aut || fac[m] % aut)
+        throw runtime_error("invalid automorphism weight");
+      add(pred, fac[m] / aut);
+    }
+  }
+  Exact divisor = 1;
+  if (mode == "chain") {
+    total *= fac[n] / fac[m];
+    for (int i = 0; i < h; ++i)
+      divisor *= den;
+  }
+  cout << "parents " << parents_read << "\nnumerator " << total
+       << "\ndenominator " << divisor << "\n";
+  return 0;
+}
