@@ -69,7 +69,7 @@ The reference chooses a largest consecutive pair of levels. Production fixes one
 
 The [reference implementations](reference/) preserve the small-instance counting methods, selected CPU/GPU comparison material, and the earlier summed-chain prototype. The released counter files reproduce the contents of the production source archive. Its SHA-256 digest is `6895d4678b7e1a3062e1105181a85dee98b1ab0db49f21b8d906b840b2b0ec4d`. The [original byte-for-byte archive](https://github.com/ainta/posets-and-topologies-20/releases/download/v1.0.0/t20-rank-optimization.zip) is a release asset. The public verification archive preserves the production plan, receipts and replay records. Its compute-usage summary omits cloud resource identifiers.
 
-The remaining scientific check is a full independent enumeration using a separately implemented counting algorithm. The manuscript describes the author’s use of generative AI and distinguishes receipt verification, recomputation with the same counter, and comparisons across algorithms.
+Rafael Ayala independently obtained the same P(20) and T(20) by marking minimal elements. Section 3.3 of the revised manuscript recovers the total F(17) from his cubic moment G(17,3) and the lower moments shared by both computations. See [Ayala’s paper](https://arxiv.org/abs/2612.07927) and [version 2 of the accompanying manuscript](https://www.alphaxiv.org/abs/2611.labeled-partial-orders-topologies-20-pointsv2).
 
 ## Cite and build the paper
 
